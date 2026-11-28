@@ -1,3 +1,15 @@
+<!doctype html>
+<html
+  lang="en"
+>
+  <head>
+    <meta
+      charset="utf-8"
+    ><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    ><title>hmmmm idk yet</title>
+    <style>
 /*
  * The Typekit service used to deliver this font or fonts for use on websites
  * is provided by Adobe and is subject to these Terms of Use
@@ -73008,7 +73020,7 @@ article.supporting-content .supporting-information-content .content {
   background-color: #eee;
   border: 1px solid #ccc;
   margin-left: -5px;
-  margin-right: -5px;
+  margin-right: -4.5px;
 }
 
 .datepicker.dropdown-menu {
@@ -81601,6 +81613,7 @@ html, body, #full-wrap {
     vertical-align: top;
     height: auto;
     z-index: 1;
+    margin-right: -4.5px;
   }
 }
 .project-page .masthead .hero a:hover {
@@ -84234,3 +84247,2883 @@ body.dark_mode .results-edit-banner {
 .hidden-modal-banner {
   display: none !important;
 }
+
+.pointer-reactive {
+  transition:
+    transform 220ms cubic-bezier(.2, .8, .2, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.pointer-reactive.is-pointer-hovered {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px rgba(16, 124, 113, .16),
+    0 0 0 1px rgba(49, 184, 164, .24);
+}
+
+.pointer-reactive.is-pointer-pressed {
+  transform: scale(.98);
+  box-shadow:
+    0 0 0 2px rgba(49, 184, 164, .3),
+    0 0 24px rgba(49, 184, 164, .24);
+}
+
+.pointer-reactive:focus-visible {
+  outline: 2px solid #31b8a4;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(49, 184, 164, .16);
+}
+
+.pointer-light {
+  position: fixed;
+  z-index: 9999;
+  width: 340px;
+  height: 340px;
+  max-width: 80vw;
+  max-height: 80vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(55, 206, 183, .2), rgba(55, 206, 183, .08) 35%, transparent 72%);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 180ms ease;
+  mix-blend-mode: multiply;
+}
+
+.pointer-light.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer-reactive,
+  .pointer-light {
+    transition: none;
+  }
+
+  .pointer-reactive.is-pointer-hovered,
+  .pointer-reactive.is-pointer-pressed {
+    transform: none;
+  }
+
+  .pointer-light {
+    display: none;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <span
+      id="redux-root"
+    ><span><span></span></span></span>
+    <div
+      id="loading-indicator"
+    >
+    </div>
+    <nav
+      class="solaris nucleus-nav   "
+    >
+      <div
+        class="navbar-header"
+      >
+        <div
+          class="flex-start"
+        >
+          <button
+            aria-expanded="false"
+            class="navbar-toggle collapsed"
+            data-bs-target="#mobile-menu-collapse"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+          <svg
+            fill="none"
+            height="17"
+            viewBox="0 0 24 17"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect
+              fill="white"
+              height="3"
+              rx="1.5"
+              width="24"
+            >
+            </rect>
+            <rect
+              fill="white"
+              height="3"
+              rx="1.5"
+              width="17"
+              y="7"
+            >
+            </rect>
+            <rect
+              fill="white"
+              height="3"
+              rx="1.5"
+              width="12"
+              y="14"
+            >
+            </rect>
+          </svg>
+</button><a
+            class="experiment-logo"
+            href="https://experiment.com/"
+          >
+          <svg
+            width="150"
+            height="30"
+            viewBox="0 0 883 173"
+            xmlns="http://www.w3.org/2000/svg"
+            id="logo"
+            class="pride__image"
+          >
+            <title>Experiment Logo</title>
+            <path
+              d="M22.26 81.772
+                c.749-9.727 8.606-20.203 22.261-20.203 14.965 0 22.074 9.54 22.448 20.203
+                H22.26
+                z
+                m47.14 23.757
+                c-2.992 8.98-9.727 15.9-22.821 15.9-13.469 0-24.318-9.914-24.88-23.757
+                h66.595
+                c.187-.374.561-3.367.561-6.921 0-28.808-16.461-47.327-44.52-47.327
+                C21.324 43.424 0 62.504 0 91.312
+                c0 30.866 21.886 48.824 46.579 48.824 21.886 0 36.29-12.908 41.154-28.808
+                L69.4 105.529
+                z
+                m19.144 31.8
+                h24.879
+                c1.684-2.805 18.706-27.685 20.577-30.49
+                l21.138 30.49
+                h25.44
+                l-33.11-46.391 31.989-44.708
+                h-24.693
+                l-19.829 29.182
+                c-1.683-2.62-18.332-26.376-20.015-29.182
+                H89.105
+                l32.549 45.082-33.11 46.018
+                z
+                m121.653 35.543
+                v-45.83
+                c4.677 6.92 14.591 12.533 27.686 12.533 26.189 0 42.837-20.577 42.837-47.889 0-26.937-15.152-47.514-42.089-47.514-14.03 0-24.505 6.547-28.995 14.404
+                V46.23
+                h-20.951
+                v126.642
+                h21.512
+                z
+                m48.824-81.186
+                c0 17.397-10.101 28.621-24.505 28.621-14.217 0-24.506-11.224-24.506-28.62 0-17.024 10.289-28.247 24.506-28.247 14.59 0 24.505 11.223 24.505 28.246
+                z
+                m51.71-9.914
+                c.748-9.727 8.604-20.203 22.26-20.203 14.965 0 22.073 9.54 22.448 20.203
+                H310.73
+                z
+                m47.14 23.757
+                c-2.994 8.98-9.728 15.9-22.822 15.9-13.469 0-24.319-9.914-24.88-23.757
+                h66.595
+                c.187-.374.561-3.367.561-6.921 0-28.808-16.462-47.327-44.521-47.327-23.009 0-44.334 19.08-44.334 47.888 0 30.866 21.886 48.824 46.579 48.824 21.886 0 36.29-12.908 41.154-28.808
+                l-18.333-5.799
+                z
+                m83.438-59.86
+                a31.071 31.071 0 0 0-5.799-.562
+                c-11.972 0-22.074 5.8-26.376 15.714
+                V46.23
+                h-21.138
+                v91.1
+                h21.7
+                V93.93
+                c0-17.023 7.669-26.75 24.505-26.75 2.244 0 4.676.187 7.108.561
+                V45.67
+                z
+                m32.564 91.66
+                v-91.1
+                h-21.512
+                v91.1
+                h21.512
+                z
+                m-24.88-123.087
+                c0 7.857 6.36 14.03 14.03 14.03 7.857 0 14.217-6.173 14.217-14.03 0-7.857-6.36-14.217-14.217-14.217-7.67 0-14.03 6.36-14.03 14.217
+                z
+                m61.359 123.088
+                V83.268
+                c0-11.598 7.295-20.202 18.893-20.202 12.346 0 17.584 8.23 17.584 18.706
+                v55.558
+                h21.325
+                V83.268
+                c0-11.223 7.483-20.202 18.894-20.202 12.159 0 17.584 8.043 17.584 18.706
+                v55.558
+                h20.951
+                V78.218
+                c0-24.132-15.713-34.607-32.175-34.607-11.785 0-22.448 4.115-29.556 16.087-4.864-10.662-15.34-16.087-27.311-16.087-10.289 0-21.7 4.864-26.938 14.217
+                V46.23
+                H488.84
+                v91.1
+                h21.513
+                z
+                m147.853-55.558
+                c.748-9.727 8.605-20.203 22.26-20.203 14.966 0 22.074 9.54 22.448 20.203
+                h-44.708
+                z
+                m47.14 23.757
+                c-2.993 8.98-9.727 15.9-22.822 15.9-13.468 0-24.318-9.914-24.88-23.757
+                h66.595
+                c.187-.374.562-3.367.562-6.921 0-28.808-16.462-47.327-44.522-47.327-23.008 0-44.334 19.08-44.334 47.888 0 30.866 21.887 48.824 46.58 48.824 21.886 0 36.29-12.908 41.153-28.808
+                l-18.332-5.799
+                z
+                m52.825-20.764
+                c0-11.972 6.547-21.512 18.893-21.512 13.656 0 18.706 8.979 18.706 20.202
+                v53.875
+                h21.7
+                V79.714
+                c0-20.016-10.663-36.103-32.923-36.103-10.102 0-20.952 4.302-26.938 14.778
+                v-12.16
+                H736.47
+                v91.1
+                h21.7
+                V84.766
+                z
+                m105.08-66.408
+                h-19.642
+                v13.656
+                c0 8.044-4.302 14.217-14.03 14.217
+                h-4.676
+                v19.267
+                h16.836
+                v45.831
+                c0 17.023 10.475 27.124 27.31 27.124 7.858 0 11.973-1.496 13.282-2.057
+                v-17.959
+                c-.935.187-4.49.749-7.482.749-8.044 0-11.598-3.367-11.598-11.411
+                V65.497
+                h18.893
+                V46.23
+                H863.25
+                V18.357
+                z"
+              fill="#333"
+              fill-rule="evenodd"
+            >
+            </path>
+          </svg>
+</a>
+          <div
+            class="global-search nav float-left"
+          >
+            <i
+              class="fa fa-search search-icon"
+            ></i>
+            <form
+              class="search"
+              role="search"
+              action="/search/results"
+              accept-charset="UTF-8"
+              method="get"
+            >
+              <div
+                class="autoComplete_wrapper"
+                role="combobox"
+                aria-owns="autoComplete_list_1"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                
+                <input
+                  type="text"
+                  name="q"
+                  id="searchq1"
+                  placeholder="Search Projects, Topics &amp; Lab Notes"
+                  class="search"
+                  aria-controls="autoComplete_list_1"
+                  aria-autocomplete="both"
+                >
+                <ul
+                  id="autoComplete_list_1"
+                  role="listbox"
+                  hidden=""
+                  class="nav-search-results"
+                >
+                </ul>
+              </div>
+              
+              <input
+                type="submit"
+                name="commit"
+                value=""
+                style="display: none"
+                data-disable-with="Search"
+              >
+            </form>
+          </div>
+        </div>
+        <div
+          class="flex-end"
+        >
+          <ul
+            class="float-right main-links"
+          >
+            <li
+              class="nav-item"
+            >
+              <a
+                href="https://experiment.com/discover"
+              >
+              Discover
+</a>
+            </li>
+            <li
+              class="nav-item"
+            >
+              <a
+                href="https://experiment.com/start"
+              >
+              Start Your Own Project
+</a>
+            </li>
+          </ul>
+          <span
+            class="redux-header"
+          ><span
+            class="flex"
+          >
+          <li
+            class="nav-item new-session"
+          >
+            <a
+              href="https://experiment.com/register"
+            >
+            Sign Up
+</a>
+          </li>
+</span></span>
+        </div>
+      </div>
+      <div
+        class="mobile-menu-container"
+      >
+        <div
+          class="collapse mobile-menu animated fadeIn"
+          id="mobile-menu-collapse"
+        >
+          <a
+            class="experiment-logo"
+            href="https://experiment.com/"
+          >
+          <svg
+            width="883"
+            height="173"
+            viewBox="0 0 883 173"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <title>hmmmm</title>
+            search
+            <path
+              d="M22.26 81.772
+                c.749-9.727 8.606-20.203 22.261-20.203 14.965 0 22.074 9.54 22.448 20.203
+                H22.26
+                z
+                m47.14 23.757
+                c-2.992 8.98-9.727 15.9-22.821 15.9-13.469 0-24.318-9.914-24.88-23.757
+                h66.595
+                c.187-.374.561-3.367.561-6.921 0-28.808-16.461-47.327-44.52-47.327
+                C21.324 43.424 0 62.504 0 91.312
+                c0 30.866 21.886 48.824 46.579 48.824 21.886 0 36.29-12.908 41.154-28.808
+                L69.4 105.529
+                z
+                m19.144 31.8
+                h24.879
+                c1.684-2.805 18.706-27.685 20.577-30.49
+                l21.138 30.49
+                h25.44
+                l-33.11-46.391 31.989-44.708
+                h-24.693
+                l-19.829 29.182
+                c-1.683-2.62-18.332-26.376-20.015-29.182
+                H89.105
+                l32.549 45.082-33.11 46.018
+                z
+                m121.653 35.543
+                v-45.83
+                c4.677 6.92 14.591 12.533 27.686 12.533 26.189 0 42.837-20.577 42.837-47.889 0-26.937-15.152-47.514-42.089-47.514-14.03 0-24.505 6.547-28.995 14.404
+                V46.23
+                h-20.951
+                v126.642
+                h21.512
+                z
+                m48.824-81.186
+                c0 17.397-10.101 28.621-24.505 28.621-14.217 0-24.506-11.224-24.506-28.62 0-17.024 10.289-28.247 24.506-28.247 14.59 0 24.505 11.223 24.505 28.246
+                z
+                m51.71-9.914
+                c.748-9.727 8.604-20.203 22.26-20.203 14.965 0 22.073 9.54 22.448 20.203
+                H310.73
+                z
+                m47.14 23.757
+                c-2.994 8.98-9.728 15.9-22.822 15.9-13.469 0-24.319-9.914-24.88-23.757
+                h66.595
+                c.187-.374.561-3.367.561-6.921 0-28.808-16.462-47.327-44.521-47.327-23.009 0-44.334 19.08-44.334 47.888 0 30.866 21.886 48.824 46.579 48.824 21.886 0 36.29-12.908 41.154-28.808
+                l-18.333-5.799
+                z
+                m83.438-59.86
+                a31.071 31.071 0 0 0-5.799-.562
+                c-11.972 0-22.074 5.8-26.376 15.714
+                V46.23
+                h-21.138
+                v91.1
+                h21.7
+                V93.93
+                c0-17.023 7.669-26.75 24.505-26.75 2.244 0 4.676.187 7.108.561
+                V45.67
+                z
+                m32.564 91.66
+                v-91.1
+                h-21.512
+                v91.1
+                h21.512
+                z
+                m-24.88-123.087
+                c0 7.857 6.36 14.03 14.03 14.03 7.857 0 14.217-6.173 14.217-14.03 0-7.857-6.36-14.217-14.217-14.217-7.67 0-14.03 6.36-14.03 14.217
+                z
+                m61.359 123.088
+                V83.268
+                c0-11.598 7.295-20.202 18.893-20.202 12.346 0 17.584 8.23 17.584 18.706
+                v55.558
+                h21.325
+                V83.268
+                c0-11.223 7.483-20.202 18.894-20.202 12.159 0 17.584 8.043 17.584 18.706
+                v55.558
+                h20.951
+                V78.218
+                c0-24.132-15.713-34.607-32.175-34.607-11.785 0-22.448 4.115-29.556 16.087-4.864-10.662-15.34-16.087-27.311-16.087-10.289 0-21.7 4.864-26.938 14.217
+                V46.23
+                H488.84
+                v91.1
+                h21.513
+                z
+                m147.853-55.558
+                c.748-9.727 8.605-20.203 22.26-20.203 14.966 0 22.074 9.54 22.448 20.203
+                h-44.708
+                z
+                m47.14 23.757
+                c-2.993 8.98-9.727 15.9-22.822 15.9-13.468 0-24.318-9.914-24.88-23.757
+                h66.595
+                c.187-.374.562-3.367.562-6.921 0-28.808-16.462-47.327-44.522-47.327-23.008 0-44.334 19.08-44.334 47.888 0 30.866 21.887 48.824 46.58 48.824 21.886 0 36.29-12.908 41.153-28.808
+                l-18.332-5.799
+                z
+                m52.825-20.764
+                c0-11.972 6.547-21.512 18.893-21.512 13.656 0 18.706 8.979 18.706 20.202
+                v53.875
+                h21.7
+                V79.714
+                c0-20.016-10.663-36.103-32.923-36.103-10.102 0-20.952 4.302-26.938 14.778
+                v-12.16
+                H736.47
+                v91.1
+                h21.7
+                V84.766
+                z
+                m105.08-66.408
+                h-19.642
+                v13.656
+                c0 8.044-4.302 14.217-14.03 14.217
+                h-4.676
+                v19.267
+                h16.836
+                v45.831
+                c0 17.023 10.475 27.124 27.31 27.124 7.858 0 11.973-1.496 13.282-2.057
+                v-17.959
+                c-.935.187-4.49.749-7.482.749-8.044 0-11.598-3.367-11.598-11.411
+                V65.497
+                h18.893
+                V46.23
+                H863.25
+                V18.357
+                z"
+              fill="#333"
+              fill-rule="evenodd"
+            >
+            </path>
+          </svg>
+</a>
+          <div
+            class="mobile_search"
+          >
+            <form
+              class="form inline"
+              action="/search/results"
+              accept-charset="UTF-8"
+              method="get"
+            >
+              <input
+                type="text"
+                name="q"
+                id="q"
+                placeholder="Search projects &amp; lab notes"
+              ><button
+                name="button"
+                type="submit"
+                class="btn btn-primary"
+              >
+              whats up
+</button>
+            </form>
+          </div>
+          <ul
+            class="main-links"
+          >
+            <li
+              class="nav-item"
+            >
+              <a
+                href="https://experiment.com/discover"
+              >
+              Discover
+</a>
+            </li>
+            <li
+              class="nav-item"
+            >
+              <a
+                href="https://experiment.com/about"
+              >
+              About
+</a>
+            </li>
+            <li
+              class="nav-item"
+            >
+              <a
+                href="https://experiment.com/how-it-works"
+              >
+              How It Works
+</a>
+            </li>
+            <li
+              class="new-session nav-item"
+            >
+              <a
+                href="https://experiment.com/login"
+              >
+              Sign In
+</a>
+            </li>
+            <li
+              class="new-session nav-item"
+            >
+              <a
+                href="https://experiment.com/register"
+              >
+              Register
+</a>
+            </li>
+          </ul>
+          <a
+            aria-expanded="true"
+            class="mobile-menu-exit"
+            data-bs-target="#mobile-menu-collapse"
+            data-bs-toggle="collapse"
+          ><span>
+          ✕
+</span></a>
+        </div>
+      </div>
+      <span
+        class="hidden-modal-banner local-media-placeholder"
+        role="img"
+        aria-label="Image placeholder"
+      >
+      Image placeholder
+</span>
+    </nav>
+    <div
+      class="project-page"
+    >
+      <header
+        class="masthead"
+      >
+        <div
+          class="mobile-funding-bar"
+        >
+          <div
+            class="percent-funded"
+            style="width:37%"
+          >
+          </div>
+          <div
+            class="stretch-goal-funded"
+            style="width:0%"
+          >
+          </div>
+        </div>
+        <div
+          class="container"
+        >
+          <h1
+            class="title"
+          >
+            THE TITLE OF THE PROJECT GOES HERE
+          </h1>
+          <div
+            class="researchers"
+          >
+            By
+            <a
+              data-user="aleanne"
+              target="_blank"
+              href=""
+            >
+            Christine Tarla, Hamdan Ahmed, Sebastian Tang
+</a>
+             and 
+            <a
+              data-user="scadena"
+              target="_blank"
+              href=""
+            >
+            Joseph Liu
+</a>
+
+          </div>
+          <div
+            class="backers js-backers main-column text-antialiased"
+          > 
+            Backed by 
+            <a
+              data-user="bkolarik"
+              target="_blank"
+              href="https://experiment.com/users/bkolarik"
+            >
+            Teacher/Professor here!
+</a>
+          </div>
+          <div
+            class="hero"
+          >
+            <div
+              class="hero-image js-video local-media-placeholder"
+              style="background-color: #eeeeee"
+              role="img"
+              aria-label="Hero image or video placeholder"
+            >
+              <div
+                class="play text-center"
+              >
+                ▶︎
+              </div>
+              <div
+                class="video-text text-center animated fadeInDown"
+              >
+                Play Video
+              </div>
+            </div>
+            <div
+              class="tags"
+            >
+              <a
+                class="tag "
+                href="https://experiment.com/institutions/unam"
+              >
+              University of Waterloo
+</a>
+              <div
+                class="tag location"
+              >
+                Waterloo, Ontario, Canada
+              </div>
+              <a
+                class="tag category biology"
+                href="https://experiment.com/discover/biology"
+              >
+              Biology
+</a><a
+                class="tag category ecology"
+                href="https://experiment.com/discover/ecology"
+              >
+              Psychology
+</a>
+            </div>
+          </div>
+          <div
+            class="funding-box"
+          >
+            <div
+              class="donation-box js-donation-box fx-animated fx-donationFadeIn hidden"
+            >
+            </div>
+            <div
+              class="js-funding-contents"
+            >
+              <div
+                class="js-things-to-hide"
+              >
+                <div
+                  class="redux-hack-backer-badge"
+                >
+                </div>
+                <div
+                  class="funding-raised"
+                >
+                  <span
+                    class="focus-stat"
+                  >
+                  $0
+</span>
+                  <div
+                    class="description text-antialiased"
+                  >
+                    Pledged
+                  </div>
+                  <div
+                    class="funding-bar"
+                  >
+                    <div
+                      class="percent-funded"
+                      style="width:0%"
+                    >
+                    </div>
+                    <div
+                      class="stretch-goal-funded"
+                      style="width:0%"
+                    >
+                    </div>
+                  </div>
+                  <div
+                    class="funding-bar-stats"
+                  >
+                    <div
+                      class="stat"
+                    >
+                      <span>
+                      0%
+</span>
+                      <div
+                        class="label"
+                      >
+                        Funded
+                      </div>
+                    </div>
+                    <div
+                      class="stat"
+                    >
+                      <span>
+                      $5000
+</span>
+                      <div
+                        class="label"
+                      >
+                        Goal
+                      </div>
+                    </div>
+                    <div
+                      class="stat float-right text-right"
+                    >
+                      <span>
+                      #
+</span>
+                      <div
+                        class="label"
+                      >
+                        Days Left
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <ul
+                  class="mobile-stats list-inline text-center"
+                >
+                  <li
+                    class="stat text-left"
+                  >
+                    <span>
+                    $500
+</span>
+                    <div
+                      class="text-muted text-small text-antialiased"
+                    >
+                      pledged
+                    </div>
+                  </li>
+                  <li
+                    class="stat text-left"
+                  >
+                    <span>
+                    0%
+</span>
+                    <div
+                      class="text-muted text-small text-antialiased"
+                    >
+                      funded
+                    </div>
+                  </li>
+                  <li
+                    class="stat text-left"
+                  >
+                    <span>
+                    #
+</span>
+                    <div
+                      class="text-muted text-small text-antialiased"
+                    >
+                      days left
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <button
+                class="nbtn nbtn-primary nbtn-xlg fund-btn pretend-pledge-button"
+                style="display: none"
+              >
+              Back This Project
+</button>
+              <div
+                id="pledge-creator"
+              >
+                <div
+                  class="react-component"
+                  data-react-class="PledgeCreator"
+                  data-react-props="{
+  &quot;munged_title&quot;: &quot;the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals&quot;,
+  &quot;project_id&quot;: 98381,
+  &quot;success_path&quot;: &quot;https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/thanks&quot;,
+  &quot;anchorAmount&quot;: 144,
+  &quot;placeholderAmount&quot;: 25,
+  &quot;anchorMessage&quot;: &quot;Project Average&quot;,
+  &quot;pledge&quot;: {},
+  &quot;rewardProject&quot;: false
+}"
+                >
+                  <div
+                    class="new-pledge"
+                  >
+                    <div
+                      class="donation-box js-donation-box fx-animated hidden fx-donationFadeOut"
+                    >
+                    </div>
+                    <button
+                      class="nbtn nbtn-primary nbtn-xlg fund-btn js-fund-button"
+                    >
+                    Back This Project
+</button>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="matching-text"
+              >
+              </div>
+              <div
+                class="how-it-works js-how-it-works"
+              >
+                <div
+                  class="react-component"
+                  data-react-class="HowItWorksModal"
+                  data-react-props="{
+  &quot;citation&quot;: &quot;&lt;a href=\&quot;/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals\&quot;&gt;The invisible allies of coral reefs: Investigating the microbiome of Caribbean reef-building corals&lt;/a&gt; Leanne, Ashlynn, and Santiago Cadena.. Universidad Nacional Autónoma de México,  4 Nov 2026. Experiment&quot;
+}"
+                >
+                  <div>
+                    <div
+                      class="how-it-works js-how-it-works"
+                    >
+                      <div
+                        class="how-it-works-link"
+                      >
+                        <span
+                          class="question-mark-icon"
+                        >
+                        ?
+</span>
+                        How does this work?
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav
+        class="project-nav"
+      >
+        <div
+          class="container"
+        >
+          <ul
+            class="list-inline"
+          >
+            <li
+              class="social-btn"
+            >
+              <a
+                class="twitter-share"
+                href="https://twitter.com/share?url=https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals&amp;
+text=%27The+invisible+allies+of+coral+reefs%3A+Investigating+the+microbiome+of+Caribbean+reef-building+corals%27+on+%40lets_experiment&amp;
+related=@lets_experiment"
+                target="_blank"
+              ><i
+                class="fa fa-brands fa-twitter"
+              ></i></a>
+            </li>
+            <li
+              class="social-btn"
+            >
+              <a
+                class="facebook-share"
+                href="https://www.facebook.com/dialog/share?app_id=459964864039420&amp;
+href=https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals&amp;
+name=The+invisible+allies+of+coral+reefs%3A+Investigating+the+microbiome+of+Caribbean+reef-building+corals&amp;
+description=+Coral+reefs+are+facing+unprecedented+environmental+threats.+This+project+will+investigate+the+
+microbiome+of+Orbicella+faveolata%2C+an+endangered+Caribbean+reef-building+coral%2C+in+Puerto+Morelos%2C+
+Mexico.+Through+field+sampling+and+laboratory+based+microbial+analysis%2C+we+aim+to+characterize+its+
+associated+microbial+communities+and+relate+them+to+observed+coral+health.+We+hypothesize+that+the+microbial+
+profiles+of+healthy+versus+degraded+coral+colonies+will+reveal+key+insights+about+coral+resiliency.+&amp;
+source=https://vimeo.com/moogaloop.swf?clip_id=&amp;
+amp;autoplay=1&amp;
+quote=Check+out+this+project+on+Experiment&amp;
+caption=Experiment.com+-+Crowdfunding+for+Science+Research"
+                target="_blank"
+              ><i
+                class="fa fa-brands fa-facebook-f"
+              ></i></a>
+            </li>
+            <li
+              class="social-btn"
+            >
+              <div
+                class="react-component"
+                data-react-class="FollowButton"
+                data-react-props="{
+  &quot;object_id&quot;: 98381,
+  &quot;object_type&quot;: &quot;project&quot;,
+  &quot;following&quot;: null,
+  &quot;buttonClass&quot;: &quot;btn&quot;
+}"
+              >
+                <div
+                  class="follow"
+                >
+                  <button
+                    class="btn"
+                    style="cursor: pointer"
+                    type="button"
+                  >
+                  Follow
+</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <a
+                class="is-selected"
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals"
+              >
+              Overview
+</a>
+            </li>
+            <li>
+              <a
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/methods"
+              >
+              Methods
+</a>
+            </li>
+            <li>
+              <a
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/labnotes"
+              >
+              Lab Notes (1)
+</a>
+            </li>
+            <li>
+              <a
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/discussion"
+              >
+              Discussion
+</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <div
+        class="project-page-content"
+      >
+        <section
+          id="about"
+        >
+          <div
+            class="container"
+          >
+            <div
+              class="main-column"
+            >
+              <h2
+                class="heading"
+              >
+                About This Project
+              </h2>
+              <p>
+                blah blah blah blah blah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          id="ask-the-scientists"
+        >
+          <div
+            class="container"
+          >
+            <div
+              class="main-column"
+            >
+              <h2
+                class="heading with-drilldown"
+              >
+                <i
+                  class="heading-icon nu-icon nu-discussion-gray"
+                ></i>
+                Ask the Scientists
+              </h2>
+              <a
+                class="drilldown-link"
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/discussion"
+              ><span>
+              Join The Discussion
+</span><i
+                class="fa fa-chevron-right"
+              ></i></a><end></end>
+              <h3
+                class="question"
+              >
+                What is the context of this research?
+              </h3>
+              <p>
+              </p>
+              <p>
+              </p>
+              <p>
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+              <p>
+              </p>
+              <h3
+                class="question"
+              >
+                What is the significance of this project?
+              </h3>
+              <p>
+              </p>
+              <p>
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+              <p>
+              </p>
+              <h3
+                class="question"
+              >
+                What are the goals of the project?
+              </h3>
+              <p>
+              </p>
+              <p>
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+              <p>
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="with-top-border"
+          id="budget"
+        >
+          <div
+            class="container"
+          >
+            <h2
+              class="heading"
+            >
+              <i
+                class="heading-icon nu-icon nu-budget-gray"
+              ></i>
+              Budget
+            </h2>
+            <div
+              class="secondary-column"
+            >
+              <div
+                class="react-component"
+                data-react-class="Budget"
+                data-react-props="{
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: 60013,
+      &quot;project_id&quot;: 98381,
+      &quot;description&quot;: &quot;blah blah blah&quot;,
+      &quot;amount&quot;: &quot;1800.0&quot;,
+      &quot;stretch_goal&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-11T17:11:59.329-08:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-18T17:41:24.709-08:00&quot;
+    },
+    {
+      &quot;id&quot;: 60014,
+      &quot;project_id&quot;: 98381,
+      &quot;description&quot;: &quot;blah blah blah&quot;,
+      &quot;amount&quot;: &quot;1000.0&quot;,
+      &quot;stretch_goal&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-11T17:11:59.331-08:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-17T16:36:22.987-08:00&quot;
+    },
+    {
+      &quot;id&quot;: 60015,
+      &quot;project_id&quot;: 98381,
+      &quot;description&quot;: &quot;blah blah blah&quot;,
+      &quot;amount&quot;: &quot;300.0&quot;,
+      &quot;stretch_goal&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-11T17:11:59.333-08:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-17T17:14:35.279-08:00&quot;
+    },
+    {
+      &quot;id&quot;: 60016,
+      &quot;project_id&quot;: 98381,
+      &quot;description&quot;: &quot;blah blah blah&quot;,
+      &quot;amount&quot;: &quot;500.0&quot;,
+      &quot;stretch_goal&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-11T17:11:59.334-08:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-18T17:41:24.712-08:00&quot;
+    },
+    {
+      &quot;id&quot;: 60120,
+      &quot;project_id&quot;: 98381,
+      &quot;description&quot;: &quot;blah blah blah&quot;,
+      &quot;amount&quot;: &quot;400.0&quot;,
+      &quot;stretch_goal&quot;: false,
+      &quot;created_at&quot;: &quot;2026-11-17T17:14:35.283-08:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-17T17:14:35.283-08:00&quot;
+    }
+  ],
+  &quot;options&quot;: {
+    &quot;displayOnly&quot;: true,
+    &quot;className&quot;: &quot;project-page-budget&quot;
+  }
+}"
+              >
+                <div
+                  class="input-wrapper project-budget project-page-budget"
+                >
+                  <div
+                    class="budget-chart-wrapper"
+                  >
+                    <canvas
+                      width="200"
+                      height="200"
+                      class="budget-chart"
+                    ></canvas>
+                  </div>
+                  <div
+                    class="budget-row"
+                  >
+                    <span
+                      class="budget-color"
+                      style="background-color: rgb(129, 207, 159)"
+                    ></span><input
+                      type="hidden"
+                      name="budget_items_attributes[0][id]"
+                      value="60013"
+                    ><input
+                      type="hidden"
+                      name="budget_items_attributes[0][stretch_goal]"
+                      value="false"
+                    >
+                    <div
+                      class="budget-item static"
+                    >
+                      blah blah blah blah blah blahblah blah blahblah blah blahblah blah blah
+                    </div>
+                    <div
+                      class="budget-cost static"
+                    >
+                      $1,800
+                    </div>
+                  </div>
+                  <div
+                    class="budget-row"
+                  >
+                    <span
+                      class="budget-color"
+                      style="background-color: rgb(0, 171, 156)"
+                    ></span><input
+                      type="hidden"
+                      name="budget_items_attributes[1][id]"
+                      value="60014"
+                    ><input
+                      type="hidden"
+                      name="budget_items_attributes[1][stretch_goal]"
+                      value="false"
+                    >
+                    <div
+                      class="budget-item static"
+                    >
+                      blah blah blah blah blah blahblah blah blahblah blah blahblah blah blah
+                    </div>
+                    <div
+                      class="budget-cost static"
+                    >
+                      $1,000
+                    </div>
+                  </div>
+                  <div
+                    class="budget-row"
+                  >
+                    <span
+                      class="budget-color"
+                      style="background-color: rgb(65, 173, 196)"
+                    ></span><input
+                      type="hidden"
+                      name="budget_items_attributes[2][id]"
+                      value="60015"
+                    ><input
+                      type="hidden"
+                      name="budget_items_attributes[2][stretch_goal]"
+                      value="false"
+                    >
+                    <div
+                      class="budget-item static"
+                    >
+                      blah blah blah blah blah blahblah blah blahblah blah blahblah blah blah
+                    </div>
+                    <div
+                      class="budget-cost static"
+                    >
+                      $300
+                    </div>
+                  </div>
+                  <div
+                    class="budget-row"
+                  >
+                    <span
+                      class="budget-color"
+                      style="background-color: rgb(0, 133, 178)"
+                    ></span><input
+                      type="hidden"
+                      name="budget_items_attributes[3][id]"
+                      value="60016"
+                    ><input
+                      type="hidden"
+                      name="budget_items_attributes[3][stretch_goal]"
+                      value="false"
+                    >
+                    <div
+                      class="budget-item static"
+                    >
+                      blah blah blah blah blah blahblah blah blahblah blah blahblah blah blah
+                    </div>
+                    <div
+                      class="budget-cost static"
+                    >
+                      $500
+                    </div>
+                  </div>
+                  <div
+                    class="budget-row"
+                  >
+                    <span
+                      class="budget-color"
+                      style="background-color: rgb(0, 140, 105)"
+                    ></span><input
+                      type="hidden"
+                      name="budget_items_attributes[4][id]"
+                      value="60120"
+                    ><input
+                      type="hidden"
+                      name="budget_items_attributes[4][stretch_goal]"
+                      value="false"
+                    >
+                    <div
+                      class="budget-item static"
+                    >
+                      blah blah blah blah blah blahblah blah blahblah blah blahblah blah blah
+                    </div>
+                    <div
+                      class="budget-cost static"
+                    >
+                      $400
+                    </div>
+                  </div>
+                  <input
+                    type="hidden"
+                    name="funding_target"
+                    value="4000"
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="main-column"
+            >
+              <p>
+              </p>
+              <p>
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+              <p>
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+              <p>
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                blah blah blah blahblah blah blah blah
+              </p>
+              <p>
+                <br>
+              </p>
+              <p>
+              </p>
+            </div>
+          </div>
+        </section>
+        <section
+          class="with-top-border"
+          id="endorsements"
+        >
+          <div
+            class="container"
+          >
+            <h2
+              class="heading"
+              id="endorsement-container"
+            >
+              <i
+                class="heading-icon nu-icon nu-endorse-gray"
+              ></i>
+              Endorsed by
+            </h2>
+            <div
+              class="row"
+            >
+              <div
+                class="col-md-6"
+              >
+                <div
+                  class="endorsement"
+                >
+                  <div
+                    class="quote"
+                  >
+                   blah blah blah blah blahblah blah blah blahblah blah blah blahblah blah blah blah
+                    blah blah
+                  </div>
+                  <div
+                    class="attribution"
+                  >
+                    <div
+                      class="media-img"
+                    >
+                      <a
+                        href="https://experiment.com/users/scadena"
+                      ><span
+                        class="medium-avatar local-media-placeholder"
+                        role="img"
+                        aria-label="Image placeholder: Santiago Cadena"
+                      >
+                      IMG
+</span></a>
+                    </div>
+                    <a
+                      href="https://experiment.com/users/scadena"
+                    >
+                    <div
+                      class="media-body"
+                    >
+                      <div
+                        class="name"
+                      >
+                        Professor name
+                      </div>
+                      <div
+                        class="professional-title"
+                      >
+                      </div>
+                      <div
+                        class="affiliation"
+                      >
+                        University of Waterloo
+                      </div>
+                    </div>
+</a>
+                  </div>
+                </div>
+              </div>
+          
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="with-top-border js-timeline"
+          id="milestones"
+        >
+          <div
+            class="container"
+          >
+            <h2
+              class="heading"
+              id="milestones-container"
+            >
+              <span
+                class="local-media-placeholder"
+                role="img"
+                aria-label="Image placeholder"
+              >
+              Image placeholder
+</span>
+              Project Timeline
+            </h2>
+            <div
+              class="row"
+            >
+              <div
+                class="col-md-6"
+              >
+                <p>
+                  blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah 
+                </p>
+              </div>
+              <div
+                class="col-md-6"
+              >
+                <div
+                  class="milestones-timeline"
+                >
+                  <div
+                    class="event  animated fadeIn"
+                  >
+                    <div
+                      class="event-description one"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blah blah blah blah blah blah blah blah blah 
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event  animated fadeIn"
+                  >
+                    <div
+                      class="event-description two"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event  animated fadeIn"
+                  >
+                    <div
+                      class="event-description three"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event  animated fadeIn"
+                  >
+                    <div
+                      class="event-description five"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event  animated fadeIn"
+                  >
+                    <div
+                      class="event-description six"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event js-events"
+                  >
+                    <div
+                      class="event-description pending"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <div
+                          class="show-more"
+                        >
+                          <a
+                            class="btn btn-outline"
+                          >
+                          Show more events
+</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event hidden animated fadeIn"
+                  >
+                    <div
+                      class="event-description nine"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!--
+        <section
+          id="team"
+        >
+          <div
+            class="container"
+          >
+            <h2
+              class="heading"
+            >
+              <i
+                class="heading-icon nu-icon nu-team-gray"
+              ></i>
+              Meet the Team
+            </h2>
+            <div
+              class="row"
+            >
+              <div
+                class="col-md-5"
+              >
+                <div
+                  class="researcher"
+                >
+                  <div
+                    class="media-img"
+                  >
+                    <a
+                      class="reseacher-avatar"
+                      href="https://experiment.com/users/aleanne"
+                    ><span
+                      class="medium-avatar local-media-placeholder"
+                      role="img"
+                      aria-label="Image placeholder: Ashlynn Leanne"
+                    >
+                    IMG
+</span></a>
+                  </div>
+                  <div
+                    class="media-body"
+                  >
+                    <div
+                      class="full-name"
+                    >
+                      Ashlynn Leanne
+                    </div>
+                    <div
+                      class="title"
+                    >
+                      Early Career Researcher
+                    </div>
+                    <h3>
+                      Affiliates
+                    </h3>
+                    <div
+                      class="affiliations"
+                    >
+                      University of California, San Diego alumna
+                    </div>
+                    <a
+                      class="drilldown-link"
+                      href="https://experiment.com/users/aleanne"
+                    ><span>
+                    View Profile
+</span><i
+                      class="fa fa-chevron-right"
+                    ></i></a>
+                  </div>
+                </div>
+                <div
+                  class="researcher"
+                >
+                  <div
+                    class="media-img"
+                  >
+                    <a
+                      class="reseacher-avatar"
+                      href="https://experiment.com/users/scadena"
+                    ><span
+                      class="medium-avatar local-media-placeholder"
+                      role="img"
+                      aria-label="Image placeholder: Santiago Cadena"
+                    >
+                    IMG
+</span></a>
+                  </div>
+                  <div
+                    class="media-body"
+                  >
+                    <div
+                      class="full-name"
+                    >
+                      Santiago Cadena
+                    </div>
+                    <h3>
+                      Affiliates
+                    </h3>
+                    <div
+                      class="affiliations"
+                    >
+                      Institute of Marine Sciences and Limnology, UNAM
+                    </div>
+                    <a
+                      class="drilldown-link"
+                      href="https://experiment.com/users/scadena"
+                    ><span>
+                    View Profile
+</span><i
+                      class="fa fa-chevron-right"
+                    ></i></a>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="col-md-7"
+              >
+                <div
+                  class="bio"
+                >
+                  <p>
+                    This research team combines expertise in biotechnology, coral biology, and microbial ecology. Dr. Anastazia Banaszak is a senior UNAM researcher and leading expert in her field of coral biology and restoration, and Dr. Santiago Cadena brings specialized expertise in marine microbial ecology. Together with an early career researcher trained in microbial biotechnology and engineering, the team will investigate 
+                    <em>
+                    Orbicella faveolata 
+</em>
+                    microbiomes and observed coral health. 
+                  </p>
+                  <h3
+                    class="team-member-name"
+                  >
+                    Ashlynn Leanne
+                  </h3>
+                  <p>
+                  </p>
+                  <p>
+                    I am an early career researcher and certified SCUBA diver with a background in Biology and approximately 5 years of biotechnology experience. My academic and professional journey has given me a strong foundation in molecular and microbiology, and inspired me to apply these skills towards conservation. 
+                  </p>
+                  <p>
+                    Throughout my career thus far I have gained experience engineering microorganisms including microalgae, bacteria, and yeast. I began my research in my undergraduate at UCSD, where I learned how to express plastic degrading enzymes and biomaterials in algae. I then worked on diazotrophs at a company called Pivot Bio, where I worked to upregulate nitrogen fixation pathways in non-model bacteria for use as sustainable fertilizer. Finally, at Biogrammatics I gained a wide array of protein engineering experience expressing various targets in yeast. These experiences have equipped me with techniques such as microbial cell culture, molecular cloning, PCR, DNA and RNA extraction, flow cytometry, and protein purification. 
+                  </p>
+                  <p>
+                    My growing interest in marine biology and conservation has led me to pursue research focused on coral reef ecosystems, particularly the relationships between reef-building corals and their associated microbial communities. I am especially interested in how microorganisms contribute to coral health and environmental adaptation as reefs face increasing pressure from climate change and anthropogenic stressors.
+                  </p>
+                  <p>
+                    I am currently preparing for an independent research project developed in collaboration with scientists from the Universidad Nacional Autonoma de Mexico, including Dr. Anastazia Banaszak and Dr. Santiago Cadena. Our goal is to analyze the microbiome of coral colonies 
+                    <em>
+                    Orbicella faveolata 
+</em>
+                    of varying health to uncover possible links between microbial profiles and resilience. 
+                  </p>
+                  <p>
+                    My long term goal is to establish a career at the intersection of coral conservation and microbiology and contribute to protecting coral reefs.  
+                  </p>
+                  <p>
+                    <br>
+                  </p>
+                  <p>
+                  </p>
+                  <h3
+                    class="team-member-name"
+                  >
+                    Santiago Cadena
+                  </h3>
+                  <p>
+                  </p>
+                  <p>
+                    Professor
+                  </p>
+                  <p>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        -->
+        <section
+          id="recent-labnotes"
+        >
+          <div
+            class="container"
+          >
+            <h2
+              class="heading with-drilldown"
+            >
+              <i
+                class="heading-icon nu-icon nu-notebook-gray"
+              ></i><a
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/labnotes"
+              >
+              Lab Notes
+</a>
+            </h2>
+            <a
+              class="drilldown-link more-updates-link"
+              href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals/labnotes"
+            ><span>
+            1 Lab Notes Posted
+</span><i
+              class="fa fa-chevron-right"
+            ></i></a>
+            <div
+              class="row mtg"
+            >
+              <div
+                class="col-md-4"
+              >
+                <div
+                  class="labnote-card"
+                >
+                  <div
+                    class="labnote-preview"
+                  >
+                    <a
+                      href="https://experiment.com/u/U54t2g"
+                    >
+                    <div
+                      class="preview-thumb local-media-placeholder"
+                      style="background-size:cover"
+                      role="img"
+                      aria-label="Project image placeholder"
+                    >
+                    </div>
+                    <div
+                      class="preview-text"
+                    >
+                      <div
+                        class="title"
+                      >
+                        Google Docs Shenanigans.
+                      </div>
+                      <div
+                        class="date"
+                      >
+                        MMM DD, YYYY
+                      </div>
+                      <ul
+                        class="stats list-inline"
+                      >
+                        <li
+                          class="stat"
+                        >
+                          <i
+                            class="nu-icon nu-comment-gray"
+                          ></i>
+                          0
+                        </li>
+                        <li
+                          class="stat"
+                        >
+                          <i
+                            class="nu-icon nu-heart-gray"
+                          ></i>
+                          0
+                        </li>
+                        <li
+                          class="stat"
+                        >
+                          <i
+                            class="nu-icon nu-view-gray"
+                          ></i>
+                          0
+                        </li>
+                      </ul>
+                    </div>
+</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="with-top-border"
+          id="free-form"
+        >
+          <div
+            class="container"
+          >
+            <div
+              class="main-column"
+            >
+              <h2
+                class="heading"
+              >
+                <i
+                  class="heading-icon nu-icon nu-labnote-gray"
+                ></i>
+                Additional Information
+              </h2>
+              <p>
+                 
+              </p>
+              <p>
+                <br>
+              </p>
+              <p>
+                Video Credits:
+              </p>
+              <p>
+                
+              </p>
+            </div>
+          </div>
+        </section>
+        <hr>
+        <section
+          class="prj-section container"
+          id="prj-backers"
+        >
+          <h1>
+            Project Backers
+          </h1>
+          <ul
+            class="backer-stats"
+          >
+            <li
+              class="backer-stat first"
+            >
+              <span
+                class="stat-number"
+              >
+              10
+</span><span
+                class="stat-label"
+              >
+              Backers
+</span>
+            </li>
+            <li
+              class="backer-stat second"
+            >
+              <span
+                class="stat-number"
+              >
+              37%
+</span><span
+                class="stat-label"
+              >
+              Funded
+</span>
+            </li>
+            <li
+              class="backer-stat"
+            >
+              <span
+                class="stat-number"
+              >
+              $1,445
+</span><span
+                class="stat-label"
+              >
+              Total Donations
+</span>
+            </li>
+            <li
+              class="backer-stat"
+            >
+              <span
+                class="stat-number"
+              >
+              $144.50
+</span><span
+                class="stat-label"
+              >
+              Average Donation
+</span>
+            </li>
+          </ul>
+          <div
+            class="backer-faces"
+          >
+            <div
+              class="react-component"
+              data-react-class="Backers"
+              data-react-props="{
+  &quot;backers&quot;: [
+    {
+      &quot;id&quot;: 1911914,
+      &quot;full_name&quot;: &quot;Bryan Kolarik&quot;,
+      &quot;username&quot;: &quot;bkolarik&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-3-small-bcdc5f9fa8f7ab7e01cc04b8e5171803174ab32c6b793895e975ddb7140a95f2.png&quot;
+    },
+    {
+      &quot;id&quot;: 1911801,
+      &quot;full_name&quot;: &quot;Tiffany Kolarik&quot;,
+      &quot;username&quot;: &quot;tkolarik&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-4-small-78af146f70be004cf8507a584060d4215903ae187a1b7762203dc30aa60dba55.png&quot;
+    },
+    {
+      &quot;id&quot;: 1912468,
+      &quot;full_name&quot;: &quot;Michael W Lea&quot;,
+      &quot;username&quot;: &quot;mwlea&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-5-small-186e8f8e09176f9e9e264946342905784fa16c209724a644d59faebd62901a92.png&quot;
+    },
+    {
+      &quot;id&quot;: 1912230,
+      &quot;full_name&quot;: &quot;Cece Glover&quot;,
+      &quot;username&quot;: &quot;cglover&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-1-small-5e7d361b624c5a9b53564f76b0574b15eb55aa0846316a7eb5298826c9cb5612.png&quot;
+    },
+    {
+      &quot;id&quot;: 1911853,
+      &quot;full_name&quot;: &quot;McKenna Kolarik&quot;,
+      &quot;username&quot;: &quot;mkolarik&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-2-small-39deb3db0c44fb54fa4959c1b4f76f82aed3562a517b840636dfb4034dcf22b0.png&quot;
+    },
+    {
+      &quot;id&quot;: 1914632,
+      &quot;full_name&quot;: &quot;Sophia Bruno&quot;,
+      &quot;username&quot;: &quot;sbruno&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-3-small-bcdc5f9fa8f7ab7e01cc04b8e5171803174ab32c6b793895e975ddb7140a95f2.png&quot;
+    },
+    {
+      &quot;id&quot;: 1911803,
+      &quot;full_name&quot;: &quot;Jillian Kolarik&quot;,
+      &quot;username&quot;: &quot;jkolarik&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-6-small-85140f5b72f8f2f8521c8f0e645b6a33e17213af86c48e2064a95aae3d1e3aa3.png&quot;
+    },
+    {
+      &quot;id&quot;: 1911816,
+      &quot;full_name&quot;: &quot;Rhonda Coppersmith &quot;,
+      &quot;username&quot;: &quot;rcoppersmith&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-1-small-5e7d361b624c5a9b53564f76b0574b15eb55aa0846316a7eb5298826c9cb5612.png&quot;
+    },
+    {
+      &quot;id&quot;: 1913395,
+      &quot;full_name&quot;: &quot;Lexi Bolanos&quot;,
+      &quot;username&quot;: &quot;lbolanos&quot;,
+      &quot;avatar&quot;: &quot;//d3t9s8cdqyboc5.cloudfront.net/assets/face-2-small-39deb3db0c44fb54fa4959c1b4f76f82aed3562a517b840636dfb4034dcf22b0.png&quot;
+    }
+  ]
+}"
+            >
+              <div
+                class="animated fadeIn"
+              >
+                <a
+                  href="https://experiment.com/users/bkolarik"
+                  data-toggle="tooltip"
+                  data-title="bkolarik"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Bryan Kolarik"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/tkolarik"
+                  data-toggle="tooltip"
+                  data-title="tkolarik"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Tiffany Kolarik"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/mwlea"
+                  data-toggle="tooltip"
+                  data-title="mwlea"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Michael W Lea"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/cglover"
+                  data-toggle="tooltip"
+                  data-title="cglover"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Cece Glover"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/mkolarik"
+                  data-toggle="tooltip"
+                  data-title="mkolarik"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: McKenna Kolarik"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/sbruno"
+                  data-toggle="tooltip"
+                  data-title="sbruno"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Sophia Bruno"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/jkolarik"
+                  data-toggle="tooltip"
+                  data-title="jkolarik"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Jillian Kolarik"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/rcoppersmith"
+                  data-toggle="tooltip"
+                  data-title="rcoppersmith"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Rhonda Coppersmith"
+                >
+                Image placeholder
+</span></a>
+                <a
+                  href="https://experiment.com/users/lbolanos"
+                  data-toggle="tooltip"
+                  data-title="lbolanos"
+                  data-original-title=""
+                  title=""
+                ><span
+                  class="local-media-placeholder"
+                  role="img"
+                  aria-label="Image placeholder: Lexi Bolanos"
+                >
+                Image placeholder
+</span></a><a
+                  class="show-more-backers hidden"
+                >
+                Show More 
+                <i
+                  class="fa fa-chevron-right"
+                ></i></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div
+        class="scientific-impact"
+      >
+        <div
+          class="container"
+        >
+          <div
+            class="row"
+          >
+            <div
+              class="col-md-6"
+            >
+              <h3
+                class="text-uppercase"
+              >
+                See Your Scientific Impact
+              </h3>
+              <div
+                class="tagline"
+              >
+                You can help a unique discovery by joining 10 other backers.
+              </div>
+              <a
+                class="nbtn nbtn-primary"
+                href="https://experiment.com/projects/the-invisible-allies-of-coral-reefs-investigating-the-microbiome-of-caribbean-reef-building-corals?donate=1"
+              >
+              Fund This Project
+</a>
+            </div>
+            <div
+              class="col-md-6"
+            >
+              <span
+                class="results-image local-media-placeholder"
+                role="img"
+                aria-label="Image placeholder"
+              >
+              Image placeholder
+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer
+      class="nucleus-footer"
+    >
+      <div
+        class="container"
+      >
+        <div
+          class="row"
+        >
+          <div
+            class="col-md-3 col-sm-6"
+          >
+            <div
+              class="logo"
+            >
+              <a
+                href="https://experiment.com/"
+              >
+              <svg
+                width="150px"
+                height="30px"
+                viewBox="0 0 197 39"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <title>Experiment Logo</title>
+                <defs>
+                  <linearGradient
+                    x1="6.09%"
+                    y1="50%"
+                    x2="98.829%"
+                    y2="68.662%"
+                    id="a"
+                  >
+                    <stop
+                      stop-color="#80CAA2"
+                      offset="0%"
+                    >
+                    </stop>
+                    <stop
+                      stop-color="#65BFA0"
+                      offset="50.508%"
+                    >
+                    </stop>
+                    <stop
+                      stop-color="#2FA0A5"
+                      offset="100%"
+                    >
+                    </stop>
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M388.97 4583.252
+                    c.167-2.172 1.921-4.51 4.97-4.51 3.342 0 4.929 2.13 5.012 4.51
+                    h-9.982
+                    z
+                    m10.525 5.304
+                    c-.668 2.005-2.172 3.55-5.095 3.55-3.007 0-5.43-2.213-5.555-5.304
+                    h14.869
+                    c.041-.084.125-.752.125-1.545 0-6.432-3.675-10.567-9.94-10.567-5.138 0-9.899 4.26-9.899 10.692 0 6.891 4.887 10.9 10.4 10.9 4.886 0 8.102-2.881 9.188-6.431
+                    l-4.093-1.295
+                    z
+                    m4.274 7.1
+                    h5.555
+                    c.376-.626 4.177-6.181 4.595-6.808
+                    l4.72 6.808
+                    h5.68
+                    l-7.393-10.358 7.142-9.982
+                    h-5.513
+                    l-4.428 6.516
+                    c-.376-.585-4.093-5.89-4.469-6.516
+                    h-5.763
+                    l7.267 10.066-7.393 10.274
+                    z
+                    m27.162 7.936
+                    v-10.233
+                    c1.044 1.546 3.258 2.799 6.182 2.799 5.847 0 9.564-4.595 9.564-10.693 0-6.014-3.383-10.608-9.397-10.608-3.133 0-5.472 1.462-6.474 3.216
+                    v-2.757
+                    h-4.678
+                    v28.276
+                    h4.803
+                    z
+                    m10.901-18.127
+                    c0 3.885-2.255 6.39-5.471 6.39-3.174 0-5.471-2.505-5.471-6.39 0-3.8 2.297-6.306 5.47-6.306 3.259 0 5.472 2.506 5.472 6.306
+                    z
+                    m11.546-2.213
+                    c.167-2.172 1.92-4.51 4.97-4.51 3.341 0 4.928 2.13 5.012 4.51
+                    h-9.982
+                    z
+                    m10.525 5.304
+                    c-.669 2.005-2.172 3.55-5.096 3.55-3.007 0-5.43-2.213-5.555-5.304
+                    h14.869
+                    c.042-.084.125-.752.125-1.545 0-6.432-3.675-10.567-9.94-10.567-5.137 0-9.899 4.26-9.899 10.692 0 6.891 4.887 10.9 10.4 10.9 4.887 0 8.103-2.881 9.189-6.431
+                    l-4.093-1.295
+                    z
+                    m18.63-13.365
+                    a6.937 6.937 0 0 0-1.296-.125
+                    c-2.673 0-4.928 1.294-5.889 3.508
+                    v-3.258
+                    h-4.72
+                    v20.34
+                    h4.846
+                    v-9.69
+                    c0-3.8 1.712-5.972 5.471-5.972.501 0 1.044.042 1.587.125
+                    v-4.928
+                    z
+                    m7.27 20.465
+                    v-20.34
+                    H485
+                    v20.34
+                    h4.803
+                    z
+                    m-5.555-27.482
+                    a3.128 3.128 0 0 0 3.132 3.133
+                    c1.755 0 3.175-1.379 3.175-3.133
+                    a3.173 3.173 0 0 0-3.175-3.174
+                    c-1.712 0-3.132 1.42-3.132 3.174
+                    z
+                    m13.7 27.482
+                    v-12.07
+                    c0-2.59 1.628-4.51 4.218-4.51 2.756 0 3.926 1.837 3.926 4.176
+                    v12.404
+                    h4.761
+                    v-12.07
+                    c0-2.506 1.67-4.51 4.219-4.51 2.714 0 3.926 1.795 3.926 4.176
+                    v12.404
+                    h4.677
+                    v-13.198
+                    c0-5.388-3.508-7.726-7.183-7.726-2.632 0-5.012.918-6.6 3.591-1.085-2.38-3.424-3.591-6.097-3.591-2.297 0-4.845 1.085-6.015 3.174
+                    v-2.59
+                    h-4.636
+                    v20.34
+                    h4.803
+                    z
+                    m33.011-12.404
+                    c.167-2.172 1.921-4.51 4.97-4.51 3.341 0 4.929 2.13 5.012 4.51
+                    h-9.982
+                    z
+                    m10.525 5.304
+                    c-.668 2.005-2.172 3.55-5.095 3.55-3.008 0-5.43-2.213-5.555-5.304
+                    h14.868
+                    c.042-.084.126-.752.126-1.545 0-6.432-3.676-10.567-9.94-10.567-5.138 0-9.9 4.26-9.9 10.692 0 6.891 4.887 10.9 10.4 10.9 4.887 0 8.103-2.881 9.19-6.431
+                    l-4.094-1.295
+                    z
+                    m11.794-4.636
+                    c0-2.673 1.462-4.803 4.219-4.803 3.049 0 4.176 2.005 4.176 4.51
+                    v12.03
+                    h4.845
+                    v-12.865
+                    c0-4.469-2.38-8.06-7.35-8.06-2.256 0-4.678.96-6.015 3.299
+                    v-2.715
+                    h-4.72
+                    v20.34
+                    h4.845
+                    v-11.736
+                    z
+                    m23.462-14.827
+                    h-4.386
+                    v3.049
+                    c0 1.796-.96 3.174-3.132 3.174
+                    h-1.044
+                    v4.302
+                    h3.759
+                    v10.233
+                    c0 3.8 2.339 6.056 6.098 6.056 1.754 0 2.673-.334 2.965-.46
+                    v-4.009
+                    c-.209.042-1.002.167-1.67.167-1.797 0-2.59-.752-2.59-2.548
+                    v-9.439
+                    h4.218
+                    v-4.302
+                    h-4.218
+                    v-6.223
+                    z"
+                  transform="translate(-384 -4565)"
+                  fill="url(#a)"
+                  fill-rule="evenodd"
+                >
+                </path>
+              </svg>
+</a>
+            </div>
+            <div
+              class="tou"
+            >
+              <p>
+                Copyright 2026 Experiment
+              </p>
+              <a
+                href="https://experiment.com/tc"
+              >
+              Terms
+</a><a
+                href="https://experiment.com/privacy"
+              >
+              Privacy Policy
+</a><a
+                href="https://experiment.com/cookies"
+              >
+              Cookie Policy
+</a>
+            </div>
+          </div>
+          <div
+            class="col-md-2 col-sm-6"
+          >
+            <ul
+              class="list-unstyled"
+            >
+              <li
+                class="footer-heading text-uppercase"
+              >
+                <a
+                  href="https://experiment.com/discover"
+                >
+                Discover
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/discover"
+                >
+                Current Projects
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/labnotes"
+                >
+                Lab Notes
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/results"
+                >
+                Results
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/programs"
+                >
+                Grants
+</a>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="col-md-2 col-sm-6"
+          >
+            <ul
+              class="list-unstyled"
+            >
+              <li
+                class="footer-heading text-uppercase"
+              >
+                <a
+                  href="https://experiment.com/start"
+                >
+                Start
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/start"
+                >
+                Start A Project
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/guide"
+                >
+                Researcher Guide
+</a>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="col-md-2 col-sm-6"
+          >
+            <ul
+              class="list-unstyled"
+            >
+              <li
+                class="footer-heading text-uppercase"
+              >
+                <a
+                  href="https://experiment.com/about"
+                >
+                About
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/how-it-works"
+                >
+                How It Works
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/faq"
+                >
+                FAQ
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/about"
+                >
+                About
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/jobs"
+                >
+                Jobs
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/press"
+                >
+                Press
+</a>
+              </li>
+              <li>
+                <a
+                  href="https://experiment.com/mission"
+                >
+                Our Mission
+</a>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="col-md-3 col-sm-6"
+          >
+            <div
+              class="social"
+            >
+              <div
+                class="social-links"
+              >
+                <a
+                  href="https://www.facebook.com/experimentcom"
+                >
+                <div
+                  class="circle"
+                >
+                  <i
+                    class="fa fa-brands fa-facebook-f tou-icon"
+                  ></i>
+                </div>
+</a><a
+                  href="https://bsky.app/profile/experiment.com"
+                >
+                <div
+                  class="circle"
+                >
+                  <i
+                    class="fa fa-brands fa-bluesky tou-icon"
+                  ></i>
+                </div>
+</a><a
+                  href="https://medium.com/this-is-an-experiment"
+                >
+                <div
+                  class="circle"
+                >
+                  <i
+                    class="fa fa-brands fa-medium tou-icon"
+                  ></i>
+                </div>
+</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <div
+      id="lightboxOverlay"
+      tabindex="-1"
+      class="lightboxOverlay"
+      style="display: none"
+    >
+    </div>
+    <div
+      id="lightbox"
+      tabindex="-1"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox"
+      style="display: none"
+    >
+      <div
+        class="lb-outerContainer"
+      >
+        <div
+          class="lb-container"
+        >
+          <span
+            class="lb-image local-media-placeholder"
+            role="img"
+            aria-label="Image placeholder"
+          >
+          Image placeholder
+</span>
+          <div
+            class="lb-nav"
+          >
+            <a
+              class="lb-prev"
+              role="button"
+              tabindex="0"
+              aria-label="Previous image"
+            ></a><a
+              class="lb-next"
+              role="button"
+              tabindex="0"
+              aria-label="Next image"
+            ></a>
+          </div>
+          <div
+            class="lb-loader"
+          >
+            <a
+              class="lb-cancel"
+              role="button"
+              tabindex="0"
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="lb-dataContainer"
+      >
+        <div
+          class="lb-data"
+        >
+          <div
+            class="lb-details"
+          >
+            <span
+              id="lb-caption"
+              class="lb-caption"
+            ></span><span
+              class="lb-number"
+              aria-live="polite"
+            ></span>
+          </div>
+          <div
+            class="lb-closeContainer"
+          >
+            <a
+              class="lb-close"
+              role="button"
+              tabindex="0"
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div
+        class="grecaptcha-badge"
+        data-style="bottomright"
+        style="width: 256px; height: 60px; display: block; transition: right 0.3s; position: fixed; bottom: 14px; right: -186px; box-shadow: gray 0px 0px 5px; border-radius: 2px; overflow: hidden"
+      >
+        <div
+          class="grecaptcha-logo"
+        >
+        </div>
+        <div
+          class="grecaptcha-error"
+        >
+        </div>
+        <textarea
+          id="g-recaptcha-response-100000"
+          name="g-recaptcha-response"
+          class="g-recaptcha-response"
+          style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none"
+        ></textarea>
+      </div>
+    </div>
+    <div
+      class="ReactModalPortal"
+    >
+    </div>
+    <div
+      id="fb-root"
+      class=" fb_reset"
+    >
+      <div
+        style="position: absolute; top: -10000px; width: 0px; height: 0px"
+      >
+        <div>
+        </div>
+      </div>
+    </div>
+  <script>
+document.querySelectorAll('[data-bs-toggle="collapse"][data-bs-target]').forEach((toggle) => {
+  const selector = toggle.getAttribute("data-bs-target");
+  const panel = selector ? document.querySelector(selector) : null;
+
+  if (!panel) return;
+
+  const closePanel = () => {
+    toggle.classList.add("collapsed");
+    toggle.setAttribute("aria-expanded", "false");
+    panel.classList.remove("in", "show");
+  };
+
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.classList.toggle("collapsed", expanded);
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    panel.classList.toggle("in", !expanded);
+    panel.classList.toggle("show", !expanded);
+  });
+
+  panel.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) {
+      closePanel();
+    }
+  });
+});
+
+const interactiveSelector = [
+  ".hero-image",
+  ".funding-box",
+  ".budget-row",
+  ".local-media-placeholder",
+  ".tag",
+  ".fund-btn",
+  ".drilldown-link",
+  ".how-it-works-link",
+  ".project-nav .social-btn a",
+].join(", ");
+
+document.querySelectorAll(interactiveSelector).forEach((element) => {
+  element.classList.add("pointer-reactive");
+});
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const pointerLight = document.createElement("span");
+  pointerLight.className = "pointer-light";
+  pointerLight.setAttribute("aria-hidden", "true");
+  document.body.append(pointerLight);
+
+  let pressedElement = null;
+  let hoveredElement = null;
+  let releaseTimer = 0;
+
+  const getInteractiveElement = (target) =>
+    target instanceof Element ? target.closest(interactiveSelector) : null;
+
+  const moveLight = (event) => {
+    pointerLight.style.left = `${event.clientX}px`;
+    pointerLight.style.top = `${event.clientY}px`;
+    pointerLight.classList.add("is-visible");
+  };
+
+  const hideLight = () => {
+    pointerLight.classList.remove("is-visible");
+  };
+
+  const setHoveredElement = (element) => {
+    if (hoveredElement === element) return;
+
+    if (hoveredElement) hoveredElement.classList.remove("is-pointer-hovered");
+    hoveredElement = element;
+    if (hoveredElement) hoveredElement.classList.add("is-pointer-hovered");
+  };
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+
+    const element = getInteractiveElement(event.target);
+    setHoveredElement(element);
+
+    if (element) {
+      moveLight(event);
+    } else {
+      hideLight();
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    pressedElement = getInteractiveElement(event.target);
+    if (!pressedElement) return;
+
+    pressedElement.classList.add("is-pointer-pressed");
+    moveLight(event);
+  });
+
+  document.addEventListener("pointerup", (event) => {
+    if (!pressedElement) return;
+
+    const element = pressedElement;
+    pressedElement = null;
+    window.clearTimeout(releaseTimer);
+    releaseTimer = window.setTimeout(() => {
+      element.classList.remove("is-pointer-pressed");
+    }, event.pointerType === "touch" ? 260 : 80);
+
+    if (event.pointerType === "touch") {
+      window.setTimeout(hideLight, 320);
+    }
+  });
+
+  document.addEventListener("pointercancel", () => {
+    if (pressedElement) {
+      pressedElement.classList.remove("is-pointer-pressed");
+      pressedElement = null;
+    }
+    setHoveredElement(null);
+    hideLight();
+  });
+
+  document.addEventListener("pointerout", (event) => {
+    if (!event.relatedTarget) {
+      setHoveredElement(null);
+      hideLight();
+    }
+  });
+
+  window.addEventListener("blur", () => {
+    setHoveredElement(null);
+    hideLight();
+  });
+}
+
+</script>
+  </body>
+</html>
