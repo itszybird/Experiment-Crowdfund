@@ -41,7 +41,55 @@ document.querySelectorAll(interactiveSelector).forEach((element) => {
   element.classList.add("pointer-reactive");
 });
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const backToTop = document.querySelector(".back-to-top");
+if (backToTop) {
+  const updateBackToTopVisibility = () => {
+    backToTop.classList.toggle("is-visible", window.scrollY > 160);
+  };
+
+  updateBackToTopVisibility();
+  window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+}
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: "0px 0px -36px 0px",
+  });
+
+  document
+    .querySelectorAll(".project-page-content > section, .meet-team, .milestones-timeline .event")
+    .forEach((element) => {
+      element.classList.add("scroll-reveal");
+      revealObserver.observe(element);
+    });
+}
+
+document.addEventListener("click", (event) => {
+  if (
+    prefersReducedMotion ||
+    event.detail === 0 ||
+    typeof navigator.vibrate !== "function" ||
+    !(event.target instanceof Element)
+  ) {
+    return;
+  }
+
+  const interactiveElement = event.target.closest("a[href], button, [role='button']");
+  if (!interactiveElement || interactiveElement.matches(":disabled, [aria-disabled='true']")) return;
+
+  navigator.vibrate(10);
+});
+
+if (!prefersReducedMotion) {
   const pointerLight = document.createElement("span");
   pointerLight.className = "pointer-light";
   pointerLight.setAttribute("aria-hidden", "true");
