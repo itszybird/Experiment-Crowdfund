@@ -82645,7 +82645,7 @@ html, body, #full-wrap {
     width: 200px;
   }
 }
-.project-budget.project-page-budget canvas {
+.project-budget.project-page-budget .budget-chart {
   margin: 0 auto;
   margin-bottom: 20px;
 }

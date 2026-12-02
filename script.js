@@ -41,8 +41,8 @@ document.querySelectorAll(interactiveSelector).forEach((element) => {
   element.classList.add("pointer-reactive");
 });
 
-const budgetChartCanvas = document.querySelector(".project-budget .budget-chart");
-if (budgetChartCanvas) {
+const budgetChart = document.querySelector(".project-budget .budget-chart");
+if (budgetChart) {
   const budgetRows = Array.from(document.querySelectorAll(".project-budget .budget-row"));
   const budgetSegments = budgetRows.map((row) => {
     const amountText = row.querySelector(".budget-cost")?.textContent || "";
@@ -70,63 +70,70 @@ if (budgetChartCanvas) {
       label: "Unallocated",
     });
   }
-  const context = budgetChartCanvas.getContext("2d");
-
   if (
     !budgetSegments.length ||
     !Number.isFinite(budgetGoal) ||
     budgetGoal <= 0 ||
-    budgetSegments.some((segment) => !Number.isFinite(segment.amount) || segment.amount <= 0 || !segment.color) ||
-    !context
+    budgetSegments.some((segment) => !Number.isFinite(segment.amount) || segment.amount <= 0 || !segment.color)
   ) {
     console.error("The budget chart requires valid budget rows and a positive budget target.");
   } else {
-    const width = budgetChartCanvas.clientWidth || 200;
-    const height = budgetChartCanvas.clientHeight || 200;
-    const pixelRatio = window.devicePixelRatio || 1;
-    budgetChartCanvas.width = Math.round(width * pixelRatio);
-    budgetChartCanvas.height = Math.round(height * pixelRatio);
-    budgetChartCanvas.style.width = `${width}px`;
-    budgetChartCanvas.style.height = `${height}px`;
-    budgetChartCanvas.setAttribute("role", "img");
-    budgetChartCanvas.setAttribute(
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    budgetChart.replaceChildren();
+    budgetChart.setAttribute(
       "aria-label",
       `Budget breakdown: ${chartSegments
         .map((segment) => `${segment.label}, $${segment.amount.toLocaleString("en-US")}`)
         .join("; ")}. Budget target: $${budgetGoal.toLocaleString("en-US")}.`
     );
 
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const outerRadius = Math.min(width, height) / 2 - 2;
-    const innerRadius = outerRadius * 0.68;
-    const gapAngle = 0.018;
-    let startAngle = -Math.PI / 2;
+    const center = 100;
+    const radius = 82;
+    const strokeWidth = 34;
+    const circumference = 2 * Math.PI * radius;
+    const gapLength = 2;
+    let offset = 0;
 
     chartSegments.forEach((segment) => {
-      const sliceAngle = (segment.amount / chartTotal) * Math.PI * 2;
-      const sliceStart = startAngle + gapAngle / 2;
-      const sliceEnd = startAngle + sliceAngle - gapAngle / 2;
-
-      context.beginPath();
-      context.arc(centerX, centerY, outerRadius, sliceStart, sliceEnd);
-      context.arc(centerX, centerY, innerRadius, sliceEnd, sliceStart, true);
-      context.closePath();
-      context.fillStyle = segment.color;
-      context.fill();
-      startAngle += sliceAngle;
+      const segmentLength = (segment.amount / chartTotal) * circumference;
+      const visibleLength = Math.max(0, segmentLength - gapLength);
+      const circle = document.createElementNS(svgNamespace, "circle");
+      circle.setAttribute("cx", String(center));
+      circle.setAttribute("cy", String(center));
+      circle.setAttribute("r", String(radius));
+      circle.setAttribute("fill", "none");
+      circle.setAttribute("stroke", segment.color);
+      circle.setAttribute("stroke-width", String(strokeWidth));
+      circle.setAttribute("stroke-dasharray", `${visibleLength} ${circumference - visibleLength}`);
+      circle.setAttribute("stroke-dashoffset", String(-offset - gapLength / 2));
+      circle.setAttribute("stroke-linecap", "butt");
+      circle.setAttribute("transform", `rotate(-90 ${center} ${center})`);
+      circle.setAttribute("aria-hidden", "true");
+      budgetChart.append(circle);
+      offset += segmentLength;
     });
 
     if (remaining > 0) {
-      context.textAlign = "center";
-      context.textBaseline = "middle";
-      context.fillStyle = "#52616a";
-      context.font = "600 16px Arial, sans-serif";
-      context.fillText(`$${remaining.toLocaleString("en-US")}`, centerX, centerY - 6);
-      context.fillStyle = "#77858d";
-      context.font = "12px Arial, sans-serif";
-      context.fillText("remaining", centerX, centerY + 13);
+      const remainingAmount = document.createElementNS(svgNamespace, "text");
+      remainingAmount.setAttribute("x", String(center));
+      remainingAmount.setAttribute("y", "94");
+      remainingAmount.setAttribute("text-anchor", "middle");
+      remainingAmount.setAttribute("fill", "#52616a");
+      remainingAmount.setAttribute("font-size", "16");
+      remainingAmount.setAttribute("font-weight", "600");
+      remainingAmount.setAttribute("font-family", "Arial, Helvetica, sans-serif");
+      remainingAmount.textContent = `$${remaining.toLocaleString("en-US")}`;
+
+      const remainingLabel = document.createElementNS(svgNamespace, "text");
+      remainingLabel.setAttribute("x", String(center));
+      remainingLabel.setAttribute("y", "113");
+      remainingLabel.setAttribute("text-anchor", "middle");
+      remainingLabel.setAttribute("fill", "#77858d");
+      remainingLabel.setAttribute("font-size", "12");
+      remainingLabel.setAttribute("font-family", "Arial, Helvetica, sans-serif");
+      remainingLabel.textContent = "remaining";
+
+      budgetChart.append(remainingAmount, remainingLabel);
     }
   }
 }
