@@ -41,6 +41,96 @@ document.querySelectorAll(interactiveSelector).forEach((element) => {
   element.classList.add("pointer-reactive");
 });
 
+const budgetChartCanvas = document.querySelector(".project-budget .budget-chart");
+if (budgetChartCanvas) {
+  const budgetRows = Array.from(document.querySelectorAll(".project-budget .budget-row"));
+  const budgetSegments = budgetRows.map((row) => {
+    const amountText = row.querySelector(".budget-cost")?.textContent || "";
+    const categoryText = row.querySelector(".budget-item b")?.textContent || "";
+    const colorMarker = row.querySelector(".budget-color");
+    const amount = Number(amountText.replace(/[^\d.]/g, ""));
+
+    return {
+      amount,
+      color: colorMarker ? getComputedStyle(colorMarker).backgroundColor : "",
+      label: categoryText.trim().replace(/:\s*$/, ""),
+    };
+  });
+  const budgetGoalText = document.querySelector("#budget .heading")?.textContent || "";
+  const budgetGoalMatch = budgetGoalText.match(/\$([\d,]+(?:\.\d{1,2})?)/);
+  const budgetGoal = budgetGoalMatch ? Number(budgetGoalMatch[1].replace(/,/g, "")) : Number.NaN;
+  const allocatedTotal = budgetSegments.reduce((sum, segment) => sum + segment.amount, 0);
+  const remaining = Math.max(0, budgetGoal - allocatedTotal);
+  const chartTotal = Math.max(allocatedTotal, budgetGoal);
+  const chartSegments = [...budgetSegments];
+  if (remaining > 0) {
+    chartSegments.push({
+      amount: remaining,
+      color: "#cbd2d6",
+      label: "Unallocated",
+    });
+  }
+  const context = budgetChartCanvas.getContext("2d");
+
+  if (
+    !budgetSegments.length ||
+    !Number.isFinite(budgetGoal) ||
+    budgetGoal <= 0 ||
+    budgetSegments.some((segment) => !Number.isFinite(segment.amount) || segment.amount <= 0 || !segment.color) ||
+    !context
+  ) {
+    console.error("The budget chart requires valid budget rows and a positive budget target.");
+  } else {
+    const width = budgetChartCanvas.clientWidth || 200;
+    const height = budgetChartCanvas.clientHeight || 200;
+    const pixelRatio = window.devicePixelRatio || 1;
+    budgetChartCanvas.width = Math.round(width * pixelRatio);
+    budgetChartCanvas.height = Math.round(height * pixelRatio);
+    budgetChartCanvas.style.width = `${width}px`;
+    budgetChartCanvas.style.height = `${height}px`;
+    budgetChartCanvas.setAttribute("role", "img");
+    budgetChartCanvas.setAttribute(
+      "aria-label",
+      `Budget breakdown: ${chartSegments
+        .map((segment) => `${segment.label}, $${segment.amount.toLocaleString("en-US")}`)
+        .join("; ")}. Budget target: $${budgetGoal.toLocaleString("en-US")}.`
+    );
+
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const outerRadius = Math.min(width, height) / 2 - 2;
+    const innerRadius = outerRadius * 0.68;
+    const gapAngle = 0.018;
+    let startAngle = -Math.PI / 2;
+
+    chartSegments.forEach((segment) => {
+      const sliceAngle = (segment.amount / chartTotal) * Math.PI * 2;
+      const sliceStart = startAngle + gapAngle / 2;
+      const sliceEnd = startAngle + sliceAngle - gapAngle / 2;
+
+      context.beginPath();
+      context.arc(centerX, centerY, outerRadius, sliceStart, sliceEnd);
+      context.arc(centerX, centerY, innerRadius, sliceEnd, sliceStart, true);
+      context.closePath();
+      context.fillStyle = segment.color;
+      context.fill();
+      startAngle += sliceAngle;
+    });
+
+    if (remaining > 0) {
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillStyle = "#52616a";
+      context.font = "600 16px Arial, sans-serif";
+      context.fillText(`$${remaining.toLocaleString("en-US")}`, centerX, centerY - 6);
+      context.fillStyle = "#77858d";
+      context.font = "12px Arial, sans-serif";
+      context.fillText("remaining", centerX, centerY + 13);
+    }
+  }
+}
+
 const clickerCounter = document.createElement("div");
 clickerCounter.className = "secret-clicker-counter";
 clickerCounter.setAttribute("role", "status");
