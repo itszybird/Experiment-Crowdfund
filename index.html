@@ -580,7 +580,8 @@
         >
           <div
             class="percent-funded"
-            style="width:37%"
+            style="width:0%"
+            data-clicker-meter
           >
           </div>
           <div
@@ -709,6 +710,7 @@
                 >
                   <span
                     class="focus-stat"
+                    data-clicker-raised
                   >
                   $0
 </span>
@@ -723,6 +725,7 @@
                     <div
                       class="percent-funded"
                       style="width:0%"
+                      data-clicker-meter
                     >
                     </div>
                     <div
@@ -737,7 +740,9 @@
                     <div
                       class="stat"
                     >
-                      <span>
+                      <span
+                        data-clicker-funded
+                      >
                       0%
 </span>
                       <div
@@ -749,7 +754,9 @@
                     <div
                       class="stat"
                     >
-                      <span>
+                      <span
+                        data-clicker-goal
+                      >
                       $5000
 </span>
                       <div
@@ -759,7 +766,7 @@
                       </div>
                     </div>
                     <div
-                      class="stat float-right text-right"
+                      class="stat text-right"
                     >
                       <span>
                       #
@@ -769,6 +776,8 @@
                       >
                         Days Left
                       </div>
+                    </div>
+                  </div>
                 </div>
                 <ul
                   class="mobile-stats list-inline text-center"
@@ -776,8 +785,10 @@
                   <li
                     class="stat text-left"
                   >
-                    <span>
-                    $500
+                    <span
+                      data-clicker-raised
+                    >
+                    $0
 </span>
                     <div
                       class="text-muted text-small text-antialiased"
@@ -788,7 +799,9 @@
                   <li
                     class="stat text-left"
                   >
-                    <span>
+                    <span
+                      data-clicker-funded
+                    >
                     0%
 </span>
                     <div
@@ -1528,7 +1541,7 @@
                     class="event  animated fadeIn"
                   >
                     <div
-                      class="event-description five"
+                      class="event-description four"
                     >
                       <div
                         class="circle"
@@ -1550,6 +1563,28 @@
                     class="event  animated fadeIn"
                   >
                     <div
+                      class="event-description five"
+                    >
+                      <div
+                        class="circle"
+                      >
+                      </div>
+                      <div
+                        class="description"
+                      >
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="event animated fadeIn"
+                  >
+                    <div
                       class="event-description six"
                     >
                       <div
@@ -1569,10 +1604,10 @@
                     </div>
                   </div>
                   <div
-                    class="event js-events"
+                    class="event animated fadeIn"
                   >
                     <div
-                      class="event-description pending"
+                      class="event-description seven"
                     >
                       <div
                         class="circle"
@@ -1581,23 +1616,20 @@
                       <div
                         class="description"
                       >
-                        <div
-                          class="show-more"
-                        >
-                          <a
-                            class="btn btn-outline"
-                          >
-                          Show more events
-</a>
-                        </div>
+                        <h4>
+                          MM DD, YYYY
+                        </h4>
+                        <h2>
+                          blah blahblah blahblah blahblah blahblah blahblah blah
+                        </h2>
                       </div>
                     </div>
                   </div>
                   <div
-                    class="event hidden animated fadeIn"
+                    class="event animated fadeIn"
                   >
                     <div
-                      class="event-description nine"
+                      class="event-description eight"
                     >
                       <div
                         class="circle"
@@ -1846,6 +1878,7 @@
           <div
             class="container"
           >
+          <br>
             <h2
               class="heading with-drilldown"
             >
@@ -1859,7 +1892,7 @@
               class="drilldown-link more-updates-link"
               href="https://docs.google.com/document/d/1sGhK-W41wLBwDQwwIDQhcP57sh_yMGq5nrIaM-kt4pM/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
             ><span>
-            1 Lab Notes Posted
+            2 Lab Notes Posted
 </span><i
               class="fa fa-chevron-right"
             ></i></a>
@@ -1931,6 +1964,71 @@
                   </div>
                 </div>
               </div>
+              <div
+                class="col-md-4"
+              >
+                <div
+                  class="labnote-card"
+                >
+                  <div
+                    class="labnote-preview"
+                  >
+                    <a
+                      href="https://docs.google.com/document/d/1sGhK-W41wLBwDQwwIDQhcP57sh_yMGq5nrIaM-kt4pM/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+                    >
+                    <img
+                      class="preview-thumb"
+                      src="labnotes.png"
+                      alt="Additional lab note preview"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <div
+                      class="preview-text"
+                    >
+                      <div
+                        class="title"
+                      >
+                        Additional Lab Note
+                      </div>
+                      <div
+                        class="date"
+                      >
+                        MMM DD, YYYY
+                      </div>
+                      <ul
+                        class="stats list-inline"
+                      >
+                        <li
+                          class="stat"
+                        >
+                          <i
+                            class="nu-icon nu-comment-gray"
+                          ></i>
+                          
+                        </li>
+                        <li
+                          class="stat"
+                        >
+                          <i
+                            class="nu-icon nu-heart-gray"
+                          ></i>
+                          
+                        </li>
+                        <li
+                          class="stat"
+                        >
+                          <i
+                            class="nu-icon nu-view-gray"
+                          ></i>
+                          
+                        </li>
+                      </ul>
+                    </div>
+</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1950,6 +2048,9 @@
               >
                 Additional Information
               </h2>
+              <p>
+                Reference:
+              </p>
               <p>
                  blah blah blah blah blah blah blah blah blah blah blah blah blah blah blah
               </p>

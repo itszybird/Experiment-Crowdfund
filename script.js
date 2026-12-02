@@ -41,6 +41,120 @@ document.querySelectorAll(interactiveSelector).forEach((element) => {
   element.classList.add("pointer-reactive");
 });
 
+const clickerCounter = document.createElement("div");
+clickerCounter.className = "secret-clicker-counter";
+clickerCounter.setAttribute("role", "status");
+clickerCounter.setAttribute("aria-live", "polite");
+clickerCounter.hidden = true;
+
+const clickerCount = document.createElement("span");
+clickerCount.className = "secret-clicker-count";
+
+const dismissClickerCounter = document.createElement("button");
+dismissClickerCounter.type = "button";
+dismissClickerCounter.className = "secret-clicker-dismiss";
+dismissClickerCounter.setAttribute("aria-label", "Dismiss click counter");
+dismissClickerCounter.textContent = "\u00d7";
+
+clickerCounter.append(clickerCount, dismissClickerCounter);
+document.body.append(clickerCounter);
+
+const clickerRaisedDisplays = document.querySelectorAll("[data-clicker-raised]");
+const clickerFundedDisplays = document.querySelectorAll("[data-clicker-funded]");
+const clickerMeters = document.querySelectorAll("[data-clicker-meter]");
+const clickerGoalAmount = Number(
+  document.querySelector("[data-clicker-goal]").textContent.replace(/[^\d.]/g, "")
+);
+let clickerRaisedAmount = Number(
+  clickerRaisedDisplays[0].textContent.replace(/[^\d.]/g, "")
+);
+
+const updateClickerFunding = () => {
+  const fundedPercent = Math.min(100, (clickerRaisedAmount / clickerGoalAmount) * 100);
+  const formattedPercent = `${Number(fundedPercent.toFixed(2))}%`;
+  const formattedAmount = `$${clickerRaisedAmount.toLocaleString("en-US")}`;
+
+  clickerRaisedDisplays.forEach((display) => {
+    display.textContent = formattedAmount;
+  });
+  clickerFundedDisplays.forEach((display) => {
+    display.textContent = formattedPercent;
+  });
+  clickerMeters.forEach((meter) => {
+    meter.style.width = `${fundedPercent}%`;
+  });
+};
+
+const playDonationConfetti = (button) => {
+  if (prefersReducedMotion) return;
+
+  const colors = ["#31b8a4", "#ffd166", "#ef476f", "#5b8def", "#f7f7f7"];
+  const bounds = button.getBoundingClientRect();
+  const originX = bounds.left + bounds.width / 2;
+  const originY = bounds.top + bounds.height / 2;
+
+  for (let index = 0; index < 28; index += 1) {
+    const piece = document.createElement("span");
+    const duration = 800 + Math.random() * 500;
+    piece.className = "donation-confetti-piece";
+    piece.style.left = `${originX}px`;
+    piece.style.top = `${originY}px`;
+    piece.style.setProperty("--confetti-color", colors[index % colors.length]);
+    piece.style.setProperty("--confetti-size", `${4 + Math.random() * 5}px`);
+    piece.style.setProperty("--confetti-x", `${Math.round((Math.random() - 0.5) * 300)}px`);
+    piece.style.setProperty("--confetti-y", `${Math.round(-120 + Math.random() * 300)}px`);
+    piece.style.setProperty("--confetti-rotation", `${Math.round(Math.random() * 720 - 360)}deg`);
+    piece.style.setProperty("--confetti-duration", `${duration}ms`);
+    document.body.append(piece);
+    window.setTimeout(() => piece.remove(), duration + 40);
+  }
+};
+
+const showDollarPop = (button) => {
+  const bounds = button.getBoundingClientRect();
+  const dollarPop = document.createElement("span");
+  dollarPop.className = "clicker-dollar-pop";
+  dollarPop.setAttribute("aria-hidden", "true");
+  dollarPop.textContent = "+$1";
+  dollarPop.style.left = `${bounds.left + bounds.width / 2}px`;
+  dollarPop.style.top = `${bounds.top + 8}px`;
+  document.body.append(dollarPop);
+  window.setTimeout(() => dollarPop.remove(), 900);
+};
+
+let fundButtonClickCount = 0;
+dismissClickerCounter.addEventListener("click", () => {
+  clickerCounter.hidden = true;
+});
+
+document.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const fundButton = event.target.closest("#pledge-creator .js-fund-button");
+  if (!fundButton) return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  fundButtonClickCount += 1;
+  clickerRaisedAmount += 1;
+  updateClickerFunding();
+  showDollarPop(fundButton);
+
+  if (fundButtonClickCount === 1) {
+    fundButton.textContent = "Thank you for donating";
+    fundButton.setAttribute("aria-live", "polite");
+    playDonationConfetti(fundButton);
+  }
+
+  if (fundButtonClickCount >= 10) {
+    clickerCount.textContent = `${fundButtonClickCount} clicks`;
+    clickerCounter.hidden = false;
+    clickerCounter.classList.remove("is-counting");
+    void clickerCounter.offsetWidth;
+    clickerCounter.classList.add("is-counting");
+  }
+}, true);
+
 const backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
   const updateBackToTopVisibility = () => {
