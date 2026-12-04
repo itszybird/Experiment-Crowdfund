@@ -41,6 +41,79 @@ document.querySelectorAll(interactiveSelector).forEach((element) => {
   element.classList.add("pointer-reactive");
 });
 
+const timelineSection = document.querySelector(".js-timeline");
+if (timelineSection) {
+  const timelineDetailPanel = timelineSection.querySelector(".timeline-detail-panel");
+  const timelinePrompt = timelineSection.querySelector(".timeline-prompt");
+  const timelineDetailDate = timelineSection.querySelector(".timeline-detail-date");
+  const timelineDetailTitle = timelineSection.querySelector(".timeline-detail-title");
+  const timelineDetailCopy = timelineSection.querySelector(".timeline-detail-copy");
+  const timelineTriggers = Array.from(timelineSection.querySelectorAll(".timeline-trigger"));
+
+  if (
+    timelineDetailPanel &&
+    timelinePrompt &&
+    timelineDetailDate &&
+    timelineDetailTitle &&
+    timelineDetailCopy
+  ) {
+    const timelineBreakpoint = window.matchMedia("(max-width: 991px)");
+    const timelinePanelHome = timelineDetailPanel.parentElement;
+    const timelinePanelHomeNextSibling = timelineDetailPanel.nextSibling;
+    let activeTimelineTrigger = null;
+
+    const positionTimelinePanel = (trigger) => {
+      if (timelineBreakpoint.matches && trigger) {
+        const event = trigger.closest(".event");
+        if (event) event.appendChild(timelineDetailPanel);
+      } else if (timelinePanelHome && timelineDetailPanel.parentElement !== timelinePanelHome) {
+        timelinePanelHome.insertBefore(timelineDetailPanel, timelinePanelHomeNextSibling);
+      }
+    };
+
+    const showTimelineDetails = (trigger) => {
+      const description = trigger.closest(".description");
+      const title = description ? description.querySelector("h2") : null;
+      const event = trigger.closest(".event");
+      const detailTemplate = event ? event.querySelector(".timeline-detail-template") : null;
+      if (!title || !detailTemplate || !detailTemplate.content.childElementCount) {
+        console.error("A timeline milestone is missing its title or detail markup.");
+        return;
+      }
+
+      activeTimelineTrigger = trigger;
+      positionTimelinePanel(trigger);
+      timelinePrompt.hidden = true;
+      timelineDetailDate.textContent = trigger.textContent.trim();
+      timelineDetailTitle.textContent = title.textContent.trim();
+      timelineDetailCopy.replaceChildren(detailTemplate.content.cloneNode(true));
+      timelineDetailDate.hidden = false;
+      timelineDetailTitle.hidden = false;
+      timelineDetailCopy.hidden = false;
+      timelineTriggers.forEach((item) => {
+        item.setAttribute("aria-expanded", String(item === trigger));
+      });
+      timelineDetailPanel.hidden = false;
+      timelineDetailPanel.classList.add("is-open");
+    };
+
+    timelineBreakpoint.addEventListener("change", () => {
+      if (activeTimelineTrigger) positionTimelinePanel(activeTimelineTrigger);
+    });
+
+    timelineTriggers.forEach((trigger) => {
+      const eventArea = trigger.closest(".event-description");
+      if (eventArea) {
+        eventArea.addEventListener("pointerenter", (event) => {
+          if (event.pointerType !== "touch") showTimelineDetails(trigger);
+        });
+      }
+      trigger.addEventListener("focus", () => showTimelineDetails(trigger));
+      trigger.addEventListener("click", () => showTimelineDetails(trigger));
+    });
+  }
+}
+
 const budgetChart = document.querySelector(".project-budget .budget-chart");
 if (budgetChart) {
   const budgetRows = Array.from(document.querySelectorAll(".project-budget .budget-row"));
