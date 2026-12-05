@@ -81550,6 +81550,7 @@ html, body, #full-wrap {
   width: 100%;
   background-size: cover;
   background-position: center center;
+  overflow: hidden;
 }
 @media (min-width: 768px) {
   .project-page .masthead .hero-image {
@@ -81558,6 +81559,7 @@ html, body, #full-wrap {
     width: 640px;
     border-radius: 5px;
     overflow: hidden;
+    box-shadow: 0 12px 30px rgba(16, 35, 31, 0.16);
   }
 }
 .project-page .masthead .hero-image:hover .play {
@@ -81573,6 +81575,13 @@ html, body, #full-wrap {
 .project-page .masthead .hero-image iframe {
   position: relative;
   z-index: 20;
+}
+.project-page .masthead .hero-image video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #10201d;
 }
 .project-page .masthead .hero-image .placeholder-text {
   position: relative;
