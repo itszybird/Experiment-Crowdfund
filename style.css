@@ -84521,12 +84521,420 @@ html {
   scroll-behavior: smooth;
 }
 
+.project-page,
+.lab-notes-layout {
+  animation: lab-notes-flow-in 700ms cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+@keyframes lab-notes-flow-in {
+  from {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 0, 87.5% 5.4vh, 75% 9.9vh, 62.5% 12.9vh,
+      50% 14vh, 37.5% 12.9vh, 25% 9.9vh, 12.5% 5.4vh, 0 0
+    );
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  50% {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 45vh, 87.5% 52.7vh, 75% 59.1vh, 62.5% 63.5vh,
+      50% 65vh, 37.5% 63.5vh, 25% 59.1vh, 12.5% 52.7vh, 0 45vh
+    );
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 85vh, 87.5% 90.7vh, 75% 95.6vh, 62.5% 98.9vh,
+      50% 100vh, 37.5% 98.9vh, 25% 95.6vh, 12.5% 90.7vh, 0 85vh
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 100%, 87.5% 100%, 75% 100%, 62.5% 100%,
+      50% 100%, 37.5% 100%, 25% 100%, 12.5% 100%, 0 100%
+    );
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-page,
+  .lab-notes-layout {
+    animation-duration: 1ms;
+  }
+}
+
+.lab-notes-page {
+  background: #fff;
+  color: #2f3a3d;
+  font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.lab-notes-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 0 max(24px, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid #e5e9ea;
+  background: #fff;
+}
+
+.lab-notes-brand {
+  color: #35a998;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.lab-notes-header nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.lab-notes-header nav a {
+  color: #2f3a3d;
+  font-size: 15px;
+}
+
+.lab-notes-header nav .lab-notes-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  background: #35a998;
+  padding: 10px 14px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.lab-notes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) minmax(260px, 320px);
+  align-items: start;
+  gap: 56px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 80px 24px 150px;
+}
+
+.lab-notes-page-heading {
+  margin-bottom: 46px;
+}
+
+.lab-notes-eyebrow {
+  margin: 0 0 8px;
+  color: #899497;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lab-notes-page-heading h1 {
+  margin: 0;
+  color: #202729;
+  font-family: "Copernicus", serif;
+  font-size: 42px;
+  line-height: 1.15;
+}
+
+.lab-note {
+  border-top: 1px solid #e5e9ea;
+  padding: 34px 0 42px;
+  scroll-margin-top: 32px;
+}
+
+.lab-note:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lab-note-byline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.lab-note-avatar {
+  display: grid;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6f4f1;
+  color: #258f80;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lab-note-byline p {
+  margin: 0;
+}
+
+.lab-note-author {
+  color: #252d30;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lab-note-authors,
+.lab-note-date {
+  color: #788487;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lab-note-authors a {
+  color: inherit;
+}
+
+.lab-note h2 {
+  margin: 0 0 24px;
+  color: #171d1f;
+  font-family: "Copernicus", serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+.lab-note-image {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 18vw, 220px);
+  border: 1px solid #e7ebec;
+  border-radius: 4px;
+  background: #f7f9f9;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.lab-note-copy {
+  margin-top: 20px;
+  border-left: 3px solid #35a998;
+  background: #f7f9f9;
+  padding: 20px 24px;
+  color: #536064;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.lab-note-copy p {
+  margin: 0;
+}
+
+.lab-notes-sidebar {
+  display: grid;
+  gap: 22px;
+  position: sticky;
+  top: 28px;
+}
+
+.lab-notes-panel {
+  border: 1px solid #e5e9ea;
+  border-radius: 5px;
+  background: #fff;
+  padding: 22px;
+}
+
+.lab-notes-panel h2 {
+  margin: 0 0 16px;
+  color: #667276;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.lab-notes-project-title {
+  display: block;
+  margin-bottom: 12px;
+  color: #252d30;
+  font-family: "Copernicus", serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lab-notes-institution {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #269886;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lab-notes-panel > p {
+  margin: 0 0 16px;
+  color: #657174;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lab-notes-project-link {
+  color: #269886;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lab-notes-related {
+  display: block;
+  border-top: 1px solid #edf0f1;
+  padding: 14px 0;
+  color: #2f3a3d;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.lab-notes-related:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lab-notes-related:last-of-type {
+  padding-bottom: 0;
+}
+
+.lab-notes-related-date {
+  display: block;
+  margin-top: 4px;
+  color: #899497;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.lab-notes-project-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid #e5e9ea;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 14px max(24px, calc((100vw - 1180px) / 2));
+  box-shadow: 0 -4px 18px rgba(34, 48, 52, 0.04);
+}
+
+.lab-notes-back-project {
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: #35a998;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lab-notes-footer-title {
+  display: block;
+  color: #2f3a3d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.lab-notes-project-bar p {
+  margin: 3px 0 0;
+  color: #899497;
+  font-size: 12px;
+}
+
+.lab-notes-footer-overview {
+  margin-left: auto;
+  color: #657174;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .lab-notes-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    max-width: 720px;
+    padding-top: 56px;
+  }
+
+  .lab-notes-sidebar {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .lab-notes-header {
+    min-height: 64px;
+    padding: 0 18px;
+  }
+
+  .lab-notes-brand {
+    font-size: 24px;
+  }
+
+  .lab-notes-header nav {
+    gap: 16px;
+  }
+
+  .lab-notes-header nav a {
+    font-size: 13px;
+  }
+
+  .lab-notes-layout {
+    padding: 38px 18px 125px;
+  }
+
+  .lab-notes-page-heading {
+    margin-bottom: 34px;
+  }
+
+  .lab-notes-page-heading h1 {
+    font-size: 36px;
+  }
+
+  .lab-note-byline {
+    margin-bottom: 24px;
+  }
+
+  .lab-notes-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-notes-project-bar {
+    gap: 12px;
+    padding: 10px 14px;
+  }
+
+  .lab-notes-back-project {
+    padding: 10px 11px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .lab-notes-footer-title {
+    font-size: 12px;
+  }
+
+  .lab-notes-footer-overview {
+    display: none;
+  }
+}
+
 #about,
 #budget,
 #meet-team,
 #recent-labnotes,
 #free-form {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 90px;
 }
 
 .back-to-top {
@@ -84637,11 +85045,33 @@ html {
   transform: scale(.97);
 }
 
+.project-nav {
+  position: sticky;
+  top: 0;
+  z-index: 270;
+  background: #fff;
+  padding-bottom: 20px;
+  box-shadow: none;
+  transition: box-shadow 180ms ease;
+}
+
+.project-nav.is-stuck {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  box-shadow: 0 2px 8px rgba(26, 32, 36, .08);
+}
+
+.project-nav-spacer {
+  height: 0;
+}
+
 @media (max-width: 767px) {
   .project-nav {
     display: block;
     overflow-x: auto;
-    padding: 6px 0;
+    padding: 6px 0 14px;
     border-bottom: 1px solid rgba(26, 32, 36, .1);
     background: #fff;
     -webkit-overflow-scrolling: touch;

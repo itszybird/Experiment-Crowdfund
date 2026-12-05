@@ -335,6 +335,39 @@ if (backToTop) {
   window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
 }
 
+const projectNav = document.querySelector(".project-nav");
+if (projectNav) {
+  const projectNavSpacer = projectNav.nextElementSibling;
+  if (!projectNavSpacer || !projectNavSpacer.classList.contains("project-nav-spacer")) {
+    console.error("The project navigation spacer is missing.");
+  } else {
+    let projectNavStart = 0;
+
+    const updateProjectNavPosition = () => {
+      const isStuck = window.scrollY >= projectNavStart;
+      projectNav.classList.toggle("is-stuck", isStuck);
+      projectNavSpacer.style.height = isStuck ? `${projectNav.offsetHeight}px` : "0px";
+    };
+
+    const updateProjectNavStart = () => {
+      projectNav.classList.remove("is-stuck");
+      projectNavSpacer.style.height = "0px";
+      const previousPosition = projectNav.style.position;
+      projectNav.style.position = "static";
+      projectNavStart = 0;
+      for (let element = projectNav; element; element = element.offsetParent) {
+        projectNavStart += element.offsetTop;
+      }
+      projectNav.style.position = previousPosition;
+      updateProjectNavPosition();
+    };
+
+    updateProjectNavStart();
+    window.addEventListener("scroll", updateProjectNavPosition, { passive: true });
+    window.addEventListener("resize", updateProjectNavStart);
+  }
+}
+
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!prefersReducedMotion && "IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
